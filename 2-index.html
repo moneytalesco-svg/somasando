@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soma Sando — Paris 6e</title>
+<style>
+  :root{
+    --ink:#14140f; --paper:#f2f0e6; --mute:#83826f; --line:#d7d4c1; --accent:#5f7247;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Segoe UI",Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;line-height:1.6;overflow-wrap:break-word;letter-spacing:.01em}
+  h1,h2,h3{font-weight:400;line-height:1.06;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* hero */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+        background:
+          radial-gradient(120% 80% at 30% 8%, #23291d 0%, #12150f 48%, #0a0b08 100%);
+        color:#f2f0e6;padding:26px 0 34px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+        background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 6px);opacity:.7}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;
+        font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#a9ab97}
+  .mark{width:36px;height:36px;flex:0 0 auto;border:1px solid #46503a;border-radius:50%;display:grid;place-items:center;
+        font-size:12px;letter-spacing:.04em;color:#dfe3d3;font-weight:500}
+  .hero-mid{padding-top:7vh;padding-bottom:6vh}
+  .kicker{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:#9dae7f;margin-bottom:26px}
+  h1{font-size:clamp(42px,8.2vw,94px);color:#f6f4ea;font-weight:300;letter-spacing:-.02em}
+  h1 em{font-style:normal;font-weight:500;color:#c3cfa9}
+  .lead{margin-top:30px;max-width:42ch;color:#c6c8b6;font-size:clamp(15px,1.6vw,18px);font-weight:300}
+  .hero-foot{display:flex;flex-wrap:wrap;gap:26px 40px;align-items:flex-end;justify-content:space-between;
+        border-top:1px solid #262b20;padding-top:20px;font-size:12.5px;color:#a9ab97}
+  .hero-foot b{display:block;color:#eef0e2;font-weight:500;letter-spacing:.02em}
+  .hero-foot a{text-decoration:none}
+  .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #3b4433;border-radius:999px;padding:9px 16px;
+        font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#dfe3d3;text-decoration:none}
+  .dot{width:6px;height:6px;border-radius:50%;background:#9dae7f}
+
+  /* sections */
+  section{padding:96px 0}
+  .eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+  .big{font-size:clamp(25px,3.3vw,38px);max-width:24ch;font-weight:300}
+  .body{color:#3a3a32;max-width:46ch;min-width:0;font-weight:300}
+  .body p+p{margin-top:16px}
+  .rule{height:1px;background:var(--line);margin:56px 0}
+
+  .menu{border-top:1px solid var(--line)}
+  .item{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .item .left{min-width:0}
+  .item h3{font-size:20px;letter-spacing:.01em}
+  .item h3 small{font-size:.62em;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-left:12px;vertical-align:middle}
+  .item span.d{color:var(--mute);font-size:13px;display:block;margin-top:5px;font-weight:300}
+  .item .kana{font-size:11px;letter-spacing:.24em;color:#a8a795;flex:0 0 auto;white-space:nowrap}
+  .note{font-size:12px;color:var(--mute);margin-top:18px;letter-spacing:.02em}
+
+  .infos{background:#0d0f0a;color:#eef0e2}
+  .infos .eyebrow{color:#8fa074}
+  .igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .igrid>div{min-width:0}
+  .igrid h3{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8fa074;margin-bottom:14px}
+  .igrid p{font-size:17px;color:#eef0e2;font-weight:300}
+  .igrid a{text-decoration:none;border-bottom:1px solid #2f3729;padding-bottom:2px;overflow-wrap:anywhere}
+  .ph{background:#21281b;color:#bccfa1;border-radius:4px;padding:1px 6px;font-size:.86em}
+  footer{padding:30px 0 44px;background:#0d0f0a;color:#6f7563;font-size:11.5px;letter-spacing:.06em;border-top:1px solid #1d2118}
+  @media(max-width:820px){
+    .two{grid-template-columns:1fr;gap:34px}
+    .igrid{grid-template-columns:1fr;gap:28px}
+    section{padding:68px 0}
+    .hero-foot{gap:18px}
+    .hero-mid{padding-top:3vh;padding-bottom:4vh}
+    .item .kana{display:none}
+  }
+  @media(max-width:620px){ .hide-sm{display:none} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap top">
+    <span>Paris 6<sup>e</sup> — Rue de Vaugirard</span>
+    <span class="mark">SS</span>
+    <span class="hide-sm">Sandos japonais</span>
+  </div>
+
+  <div class="wrap hero-mid">
+    <div class="kicker">Sandos japonais — Paris 6<sup>e</sup></div>
+    <h1>Soma<br><em>Sando</em></h1>
+    <p class="lead">Sandos japonais au 62 rue de Vaugirard, dans le 6<sup>e</sup> arrondissement.</p>
+  </div>
+
+  <div class="wrap hero-foot">
+    <div><b>62 rue de Vaugirard</b>75006 Paris</div>
+    <div><b>+33 1 45 48 40 45</b>Sur appel</div>
+    <div><b>catering@restaurants-soma.fr</b>Traiteur &amp; commandes</div>
+    <a class="pill" href="mailto:catering@restaurants-soma.fr"><span class="dot"></span>Nous écrire</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="eyebrow">La maison</div>
+        <h2 class="big">Des sandos japonais, rue de Vaugirard.</h2>
+      </div>
+      <div class="body">
+        <p>Soma Sando prépare des sandos japonais au 62 rue de Vaugirard, dans le 6<sup>e</sup>. Le pain est tranché épais, la garniture se choisit sur place.</p>
+        <p>Cette page est une maquette : elle présente l'adresse, le contact traiteur et une carte d'exemple. Les horaires et la carte réelle restent à confirmer.</p>
+        <p class="note">Texte de présentation — à remplacer par vos mots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">La carte</div>
+    <div class="menu">
+      <div class="item"><div class="left"><div><h3>Tamago sando <small>卵</small></h3><span class="d">Œuf, pain de mie épais</span></div></div><span class="kana">たまご</span></div>
+      <div class="item"><div class="left"><div><h3>Katsu sando <small>カツ</small></h3><span class="d">Porc pané, sauce tonkatsu</span></div></div><span class="kana">かつ</span></div>
+      <div class="item"><div class="left"><div><h3>Thon sando <small>ツナ</small></h3><span class="d">Thon, mayonnaise légère</span></div></div><span class="kana">ツナ</span></div>
+      <div class="item"><div class="left"><div><h3>Sando légumes <small>野菜</small></h3><span class="d">Légumes de saison, sans viande</span></div></div><span class="kana">やさい</span></div>
+      <div class="item"><div class="left"><div><h3>Onigiri <small>おにぎり</small></h3><span class="d">Riz, feuille de nori</span></div></div><span class="kana">おにぎり</span></div>
+      <div class="item"><div class="left"><div><h3>Thé vert <small>緑茶</small></h3><span class="d">Servi chaud ou glacé</span></div></div><span class="kana">りょくちゃ</span></div>
+    </div>
+    <p class="note">Carte de démonstration — les prix et les produits définitifs sont les vôtres.</p>
+  </div>
+</section>
+
+<section class="infos">
+  <div class="wrap">
+    <div class="eyebrow">Infos pratiques</div>
+    <div class="igrid">
+      <div>
+        <h3>Adresse</h3>
+        <p>62 rue de Vaugirard<br>75006 Paris</p>
+        <p style="margin-top:14px"><a href="https://maps.google.com/?q=62+rue+de+Vaugirard+75006+Paris" target="_blank" rel="noopener">Itinéraire →</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="tel:+33145484045">+33 1 45 48 40 45</a></p>
+        <p style="margin-top:14px"><a href="mailto:catering@restaurants-soma.fr">catering@restaurants-soma.fr</a></p>
+      </div>
+      <div>
+        <h3>Horaires</h3>
+        <p><span class="ph">Horaires à confirmer</span></p>
+        <p style="margin-top:14px;color:#8fa074;font-size:14px">Commandes traiteur, à confirmer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Maquette non commandée — réalisée par ClipCraft. Aucune affiliation avec l'établissement.</div>
+</footer>
+
+</body>
+</html>
